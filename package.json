@@ -63,15 +63,15 @@
     "@types/fs-extra": "^11.0.4",
     "@types/node": "^24.13.3",
     "@typescript/native": "npm:typescript@^7.0.2",
-    "eslint": "^10.8.1",
-    "eslint-config-prettier": "^10.1.8",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "lefthook": "^2.1.10",
     "lerna": "^10.0.0",
-    "prettier": "^3.9.6",
+    "prettier": "^3.10.1",
     "rimraf": "^6.1.2",
     "tsdown": "^0.22.14",
     "tsx": "^4.23.12",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.66.0"
+    "typescript-eslint": "^8.74.0"
   }
 }
