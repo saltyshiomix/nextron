@@ -1,12 +1,11 @@
 import { Command } from 'commander'
-import { $ } from 'execa'
+import { $, ResultPromise } from 'execa'
 import webpack from 'webpack'
 import { waitForPort } from 'get-port-please'
 import * as logger from './logger'
 import { getNextronConfig } from './helpers/get-nextron-config'
 import { getMainConfig } from './webpack/development/get-main-config'
 import { getPreloadConfig } from './webpack/development/get-preload-config'
-import type { ChildProcess } from 'child_process'
 
 const $$ = $({ cwd: process.cwd(), stdio: 'inherit' })
 
@@ -41,8 +40,8 @@ devCommand
     let firstCompile = true
     let watchingMain: webpack.Watching | undefined
     let watchingPreload: webpack.Watching | undefined
-    let mainProcess: ChildProcess
-    let rendererProcess: ChildProcess // eslint-disable-line prefer-const
+    let mainProcess: ResultPromise
+    let rendererProcess: ResultPromise // eslint-disable-line prefer-const
 
     const startMainProcess = () => {
       logger.info(
@@ -53,7 +52,7 @@ devCommand
         ['.', `${rendererPort}`, ...electronOptions.split(' ')],
         { detached: true }
       )
-      mainProcess.unref()
+      mainProcess.nodeChildProcess.unref()
     }
 
     const startRendererProcess = () => {
@@ -68,7 +67,7 @@ devCommand
         String(rendererPort),
         nextronConfig.rendererSrcDir || 'renderer',
       ])
-      child.on('close', () => {
+      child.nodeChildProcess.on('close', () => {
         process.exit(0)
       })
       return child

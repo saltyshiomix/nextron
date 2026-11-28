@@ -13,19 +13,19 @@
   },
   "dependencies": {
     "electron-serve": "^3.0.0",
-    "electron-store": "^11.0.2"
+    "electron-store": "^12.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.14",
-    "electron": "^43.3.0",
-    "electron-builder": "^26.15.3",
-    "next": "^16.3.0",
-    "nextron": "^10.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "next": "^16.4.6",
+    "nextron": "^10.4.0",
     "postcss": "^8.5.26",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.3",
     "typescript": "^7.0.2"
   }

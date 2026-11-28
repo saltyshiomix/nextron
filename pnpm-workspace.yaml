@@ -6,6 +6,8 @@ allowBuilds:
   nx: true
 minimumReleaseAgeExclude:
   - tsx@4.23.12
+  - '@eslint/config-array@0.23.7'
+  - eslint@10.16.0
 onlyBuiltDependencies:
   - esbuild
   - lefthook

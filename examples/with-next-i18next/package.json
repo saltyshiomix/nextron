@@ -16,17 +16,17 @@
   },
   "dependencies": {
     "electron-serve": "^3.0.0",
-    "electron-store": "^11.0.2"
+    "electron-store": "^12.0.0"
   },
   "devDependencies": {
-    "electron": "^43.3.0",
-    "electron-builder": "^26.15.3",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "i18next": "^25.10.5",
-    "next": "^16.3.0",
+    "next": "^16.4.6",
     "next-i18next": "^15.4.3",
-    "nextron": "^10.3.0",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
+    "nextron": "^10.4.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-i18next": "^16.6.2"
   }
 }
