@@ -69,7 +69,7 @@
     "lerna": "^10.1.3",
     "prettier": "^3.10.1",
     "rimraf": "^6.1.2",
-    "tsdown": "^0.22.14",
+    "tsdown": "^0.23.7",
     "tsx": "^4.23.12",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.74.0"
