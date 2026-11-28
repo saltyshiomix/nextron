@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "electron-serve": "^3.0.0",
-    "electron-store": "^11.0.2"
+    "electron-store": "^12.0.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.3",
