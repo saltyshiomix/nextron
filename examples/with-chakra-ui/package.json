@@ -27,7 +27,7 @@
     "electron-builder": "^26.18.0",
     "framer-motion": "^11.0.28",
     "next": "^16.4.6",
-    "nextron": "^10.3.0",
+    "nextron": "^10.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^7.0.2"
