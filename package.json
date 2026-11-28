@@ -47,7 +47,7 @@
   "dependencies": {
     "chalk": "6.0.0",
     "commander": "15.1.0",
-    "execa": "9.6.1",
+    "execa": "10.2.1",
     "fs-extra": "11.4.0",
     "get-port-please": "3.2.0",
     "jiti": "2.7.0",
