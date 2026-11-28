@@ -548,6 +548,7 @@ npm link nextron
 - [bm777 (Bayang)](https://github.com/bm777)
 - [FranciscoJBrito (Francisco Brito)](https://github.com/FranciscoJBrito)
 - [pixelass (Gregor Adams)](https://github.com/pixelass)
+- [karlmoriaty (Karl Moriaty)](https://github.com/karlmoriaty)
 
 For more information, please see [Looking for maintainers ⚡ #244](https://github.com/saltyshiomix/nextron/discussions/244).
 
