@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "electron": "^45.5.0",
-    "electron-builder": "^26.15.3",
+    "electron-builder": "^26.18.0",
     "next": "^16.3.0",
     "nextron": "^10.3.0",
     "react": "^19.2.8",
