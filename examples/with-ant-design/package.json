@@ -20,7 +20,7 @@
     "@types/node": "^24.13.3",
     "@types/react": "^19.0.0",
     "antd": "^5.16.1",
-    "electron": "^43.3.0",
+    "electron": "^45.5.0",
     "electron-builder": "^26.15.3",
     "next": "^16.3.0",
     "nextron": "^10.3.0",
