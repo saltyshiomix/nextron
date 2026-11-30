@@ -39,7 +39,7 @@
 
 - https://github.com/saltyshiomix/nextron/issues/534
 
-## [10.0.0](https://github.com/saltyshiomix/nextron/compare/v9.6.0..v10.0.0) - 2023-03-29
+## [10.0.0](https://github.com/saltyshiomix/nextron/compare/v9.6.0..v10.0.0)
 
 ### Breaking Changes (Migration Guide)
 
