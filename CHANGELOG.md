@@ -1,5 +1,15 @@
 # Changelog
 
+## [10.4.0](https://github.com/saltyshiomix/nextron/compare/v10.3.0..v10.4.0) - 2026-11-28
+
+### Bug Fixes
+
+- fix(build): stop packaging when the main process fails to compile (#550)
+
+### Docs
+
+- docs: fix dead electron-builder docs links (#551)
+
 ## [10.3.0](https://github.com/saltyshiomix/nextron/compare/v10.2.1..v10.3.0) - 2026-08-21
 
 ### Bug Fixes
