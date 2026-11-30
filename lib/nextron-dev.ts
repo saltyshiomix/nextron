@@ -3,6 +3,7 @@ import { $, ResultPromise } from 'execa'
 import webpack from 'webpack'
 import { waitForPort } from 'get-port-please'
 import * as logger from './logger'
+import { getNextConfig } from './helpers/get-next-config'
 import { getNextronConfig } from './helpers/get-nextron-config'
 import { getMainConfig } from './webpack/development/get-main-config'
 import { getPreloadConfig } from './webpack/development/get-preload-config'
@@ -25,6 +26,12 @@ devCommand
   .option('--run-only')
   .action(async (options: DevCommandOptions) => {
     const rendererPort = options.rendererPort || 8888
+    const rendererPortEnv = options.rendererPort
+      ? String(rendererPort)
+      : undefined
+    if (rendererPortEnv) {
+      process.env.NEXTRON_RENDERER_PORT = rendererPortEnv
+    }
     let electronOptions = options.electronOptions || ''
     if (!electronOptions.includes('--remote-debugging-port')) {
       electronOptions += ' --remote-debugging-port=5858'
@@ -36,6 +43,18 @@ devCommand
 
     const nextronConfig = await getNextronConfig()
     const startupDelay = nextronConfig.startupDelay || options.startupDelay || 0
+
+    if (rendererPortEnv) {
+      const nextConfig = await getNextConfig()
+      if (!nextConfig?.distDir || nextConfig.distDir === '.next') {
+        logger.warn(
+          `\`--renderer-port\` does not isolate the Next.js dev cache: every instance shares \`${nextronConfig.rendererSrcDir || 'renderer'}/.next\`, so a second instance fails with "Another next dev server is already running".`
+        )
+        logger.warn(
+          "Set `distDir` in your `next.config.*` to a port-specific directory for development, e.g. `distDir: process.env.NODE_ENV === 'production' ? '../app' : `.next-${process.env.NEXTRON_RENDERER_PORT ?? 'default'}`."
+        )
+      }
+    }
 
     let firstCompile = true
     let watchingMain: webpack.Watching | undefined
@@ -61,12 +80,20 @@ devCommand
           nextronConfig.rendererSrcDir || 'renderer'
         }`
       )
-      const child = $$('next', [
-        'dev',
-        '-p',
-        String(rendererPort),
-        nextronConfig.rendererSrcDir || 'renderer',
-      ])
+      const child = $$(
+        'next',
+        [
+          'dev',
+          '-p',
+          String(rendererPort),
+          nextronConfig.rendererSrcDir || 'renderer',
+        ],
+        {
+          env: rendererPortEnv
+            ? { NEXTRON_RENDERER_PORT: rendererPortEnv }
+            : undefined,
+        }
+      )
       child.nodeChildProcess.on('close', () => {
         process.exit(0)
       })
