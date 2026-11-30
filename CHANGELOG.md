@@ -4,11 +4,11 @@
 
 ### Bug Fixes
 
-- fix(build): stop packaging when the main process fails to compile (#550)
+- fix(build): stop packaging when the main process fails to compile ([#550](https://github.com/saltyshiomix/nextron/pull/550))
 
 ### Docs
 
-- docs: fix dead electron-builder docs links (#551)
+- docs: fix dead electron-builder docs links ([#551](https://github.com/saltyshiomix/nextron/pull/551))
 
 ## [10.3.0](https://github.com/saltyshiomix/nextron/compare/v10.2.1..v10.3.0) - 2026-08-21
 
