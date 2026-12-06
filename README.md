@@ -273,6 +273,12 @@ publish: null # see https://www.electron.build/publish/
 
 For more information, please check out [electron-builder official configuration documents](https://www.electron.build/configuration/).
 
+### Code Signing
+
+Nextron uses `electron-builder` to package and sign the application. Configure certificates and notarization in `electron-builder.yml` for the target platform, then run `nextron build` as usual.
+
+See the [electron-builder code signing documentation](https://www.electron.build/docs/features/code-signing/) for macOS, Windows, and Linux setup instructions.
+
 ## Custom Webpack Config for Main Process: `nextron.config.ts`
 
 ```ts
