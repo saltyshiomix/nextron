@@ -127,6 +127,8 @@ Run `npm run build`, and nextron outputs packaged bundles under the `dist` folde
 
 import { NextConfig } from 'next'
 
+const rendererPort = process.env.NEXTRON_RENDERER_PORT
+
 const config: NextConfig = {
   // we need to export static files so as Electron can handle them
   output: 'export',
@@ -135,8 +137,11 @@ const config: NextConfig = {
     process.env.NODE_ENV === 'production'
       ? // we want to change `distDir` to "../app" so as nextron can build the app in production mode!
         '../app'
-      : // default `distDir` value
-        '.next',
+      : // every `--renderer-port` instance gets its own cache directory
+        rendererPort
+        ? `.next-${rendererPort}`
+        : // default `distDir` value
+          '.next',
 
   // e.g. home.html => home/index.html
   trailingSlash: true,
@@ -163,6 +168,25 @@ It specifies `next` dev server port:
   }
 }
 ```
+
+`nextron` passes the port to `next dev` as the `NEXTRON_RENDERER_PORT` environment variable, so the `distDir` can be derived from it:
+
+```ts
+// `./renderer/next.config.ts`
+const rendererPort = process.env.NEXTRON_RENDERER_PORT
+
+const config: NextConfig = {
+  distDir:
+    process.env.NODE_ENV === 'production'
+      ? '../app'
+      : rendererPort
+        ? `.next-${rendererPort}`
+        : '.next',
+  // ...
+}
+```
+
+This is required when multiple instances run at the same time: without it, the second instance fails with `Another next dev server is already running.`
 
 ### `--run-only` (default: `undefined`)
 
